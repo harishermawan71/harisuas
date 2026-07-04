@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BayarKita — Bayar Tagihan & Isi Pulsa</title>
+<meta name="description" content="Simulasi aplikasi pembayaran tagihan dan isi pulsa BayarKita">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          teal: { 50:'#EAF4F0', 100:'#DCEAE3', 200:'#B6D6C7', 300:'#8AC0AA', 400:'#4E9A81', 500:'#0C6B58', 600:'#0A5747', 700:'#08453A', 800:'#0A3730', 900:'#0B2B26' },
+          amber: { 50:'#FEF6E7', 100:'#FCEAC4', 300:'#F6CA7C', 400:'#F2A93B', 500:'#E0912199', 600:'#C97C1B' },
+          ink: '#16241F',
+          sand: '#F7F9F8'
+        },
+        fontFamily: {
+          display: ['Lexend', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-sand text-ink font-body antialiased">
+
+<!-- Skip link for accessibility -->
+<a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR (desktop) ============ -->
+  <aside class="app-sidebar" aria-label="Navigasi utama">
+    <div class="sidebar-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="16" fill="#0C6B58"/><path d="M9 17.5 14 22 23 11" stroke="#F2A93B" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">BayarKita</span>
+    </div>
+
+    <nav class="sidebar-nav" role="tablist" aria-orientation="vertical">
+      <button class="nav-item active" data-view="dashboard" role="tab" aria-selected="true">
+        <i class="fa-solid fa-house" aria-hidden="true"></i><span>Beranda</span>
+      </button>
+      <button class="nav-item" data-view="bayar" role="tab" aria-selected="false">
+        <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i><span>Bayar Tagihan</span>
+      </button>
+      <button class="nav-item" data-view="spp" role="tab" aria-selected="false">
+        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Biaya Kuliah</span>
+      </button>
+      <button class="nav-item" data-view="pulsa" role="tab" aria-selected="false">
+        <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><span>Isi Pulsa</span>
+      </button>
+      <button class="nav-item" data-view="riwayat" role="tab" aria-selected="false">
+        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Riwayat</span>
+      </button>
+      <button class="nav-item" data-view="profil" role="tab" aria-selected="false">
+        <i class="fa-solid fa-user" aria-hidden="true"></i><span>Profil</span>
+      </button>
+      <button class="nav-item" data-view="faq" role="tab" aria-selected="false">
+        <i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>Bantuan</span>
+      </button>
+    </nav>
+
+    <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
+      <i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Gelap</span>
+    </button>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="app-main">
+
+    <header class="topbar">
+      <button id="mobileMenuBtn" class="icon-btn lg-hide" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-title">
+        <h1 id="viewTitle" class="font-display">Beranda</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggleMobile" class="icon-btn" aria-label="Ganti mode gelap/terang"><i class="fa-solid fa-moon"></i></button>
+        <div class="topbar-user">
+          <div class="avatar-sm" aria-hidden="true">RW</div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section id="view-dashboard" class="view active" aria-labelledby="viewTitle">
+        <div class="balance-card">
+          <svg class="kawung-pattern" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <pattern id="kawung" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+                <circle cx="10" cy="10" r="9" fill="none" stroke="white" stroke-width="1" opacity="0.5"/>
+                <circle cx="30" cy="30" r="9" fill="none" stroke="white" stroke-width="1" opacity="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="200" height="200" fill="url(#kawung)"/>
+          </svg>
+          <div class="balance-content">
+            <p class="balance-label">Saldo BayarKita</p>
+            <p class="balance-amount" id="balanceAmount">Rp0</p>
+            <div class="balance-meta">
+              <span><i class="fa-solid fa-wallet" aria-hidden="true"></i> Dompet Simulasi</span>
+              <button id="topupBalanceBtn" class="btn-ghost-light" type="button">+ Top Up</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-btn" data-view="bayar" data-cat="pln"><i class="fa-solid fa-bolt"></i><span>Listrik</span></button>
+          <button class="quick-btn" data-view="bayar" data-cat="pdam"><i class="fa-solid fa-droplet"></i><span>PDAM</span></button>
+          <button class="quick-btn" data-view="bayar" data-cat="internet"><i class="fa-solid fa-wifi"></i><span>Internet</span></button>
+          <button class="quick-btn" data-view="spp"><i class="fa-solid fa-graduation-cap"></i><span>SPP</span></button>
+          <button class="quick-btn" data-view="pulsa"><i class="fa-solid fa-mobile-screen"></i><span>Pulsa</span></button>
+          <button class="quick-btn" data-view="bayar" data-cat="seminar"><i class="fa-solid fa-people-group"></i><span>Seminar</span></button>
+        </div>
+
+        <div class="promo-banner">
+          <div>
+            <p class="promo-eyebrow">Promo Minggu Ini</p>
+            <h2 class="font-display">Bebas Biaya Admin untuk Semua Pembayaran QRIS</h2>
+            <p class="promo-desc">Berlaku untuk transaksi Listrik, PDAM, Internet &amp; SPP sepanjang Juli 2026.</p>
+          </div>
+          <i class="fa-solid fa-qrcode promo-icon" aria-hidden="true"></i>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="font-display">Transaksi Terbaru</h2>
+            <button class="link-btn" data-view="riwayat">Lihat Semua <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div id="recentTxList" class="tx-list"></div>
+        </div>
+      </section>
+
+      <!-- ============ BAYAR TAGIHAN ============ -->
+      <section id="view-bayar" class="view" aria-labelledby="viewTitle">
+        <div class="category-tabs" id="categoryTabs" role="tablist"></div>
+
+        <form id="billForm" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="billInput" id="billInputLabel">ID Pelanggan</label>
+            <input type="text" id="billInput" name="billInput" autocomplete="off" inputmode="text">
+            <p class="form-hint" id="billInputHint"></p>
+            <p class="form-error" id="billInputError" role="alert" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn-primary" id="checkBillBtn">
+            <span class="btn-label"><i class="fa-solid fa-magnifying-glass"></i> Cek Tagihan</span>
+          </button>
+        </form>
+
+        <div id="billResultCard" class="card result-card hidden" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ SPP / BIAYA KULIAH ============ -->
+      <section id="view-spp" class="view" aria-labelledby="viewTitle">
+        <form id="nimForm" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="nimInput">Nomor Induk Mahasiswa (NIM)</label>
+            <input type="text" id="nimInput" name="nimInput" placeholder="Contoh: 202310001" autocomplete="off" inputmode="numeric">
+            <p class="form-hint">9-12 digit angka</p>
+            <p class="form-error" id="nimInputError" role="alert" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn-primary">
+            <span class="btn-label"><i class="fa-solid fa-magnifying-glass"></i> Lihat Tagihan Semester</span>
+          </button>
+        </form>
+
+        <div id="sppResult" class="hidden">
+          <div class="section-head">
+            <h2 class="font-display" id="sppStudentName"></h2>
+            <span class="badge-muted" id="sppNimBadge"></span>
+          </div>
+          <div id="sppList" class="spp-list"></div>
+          <div class="spp-summary card">
+            <div>
+              <p class="spp-summary-label">Total Dipilih</p>
+              <p class="spp-summary-amount" id="sppTotalAmount">Rp0</p>
+            </div>
+            <button id="paySppBtn" class="btn-primary" disabled>
+              <span class="btn-label"><i class="fa-solid fa-credit-card"></i> Bayar Tagihan Terpilih</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider-text"><span>atau cek per kode tagihan</span></div>
+
+        <form id="kodeForm" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="kodeInput">Nomor / Kode Tagihan</label>
+            <input type="text" id="kodeInput" name="kodeInput" placeholder="Contoh: 986248962486438" autocomplete="off" inputmode="numeric">
+            <p class="form-error" id="kodeInputError" role="alert" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn-secondary">
+            <span class="btn-label"><i class="fa-solid fa-receipt"></i> Cek Kode Tagihan</span>
+          </button>
+        </form>
+        <div id="kodeResultCard" class="card result-card hidden" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ PULSA & PAKET DATA ============ -->
+      <section id="view-pulsa" class="view" aria-labelledby="viewTitle">
+        <div class="section-block">
+          <h2 class="font-display section-title-sm">Pilih Provider</h2>
+          <div id="providerGrid" class="provider-grid"></div>
+        </div>
+
+        <form id="pulsaForm" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="phoneInput">Nomor HP</label>
+            <input type="tel" id="phoneInput" name="phoneInput" placeholder="08xxxxxxxxxx" autocomplete="off" inputmode="numeric">
+            <p class="form-hint" id="phoneHint">Otomatis mendeteksi provider dari nomor</p>
+            <p class="form-error" id="phoneInputError" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="tab-switch" role="tablist">
+            <button type="button" class="tab-switch-btn active" data-mode="pulsa" role="tab" aria-selected="true">Pulsa</button>
+            <button type="button" class="tab-switch-btn" data-mode="paket" role="tab" aria-selected="false">Paket Data</button>
+          </div>
+
+          <div id="pulsaNominalWrap" class="form-group">
+            <label>Nominal Pulsa</label>
+            <div id="nominalGrid" class="nominal-grid"></div>
+            <div class="form-group custom-nominal-wrap hidden" id="customNominalWrap">
+              <label for="customNominalInput">Nominal Custom (Rp)</label>
+              <input type="number" id="customNominalInput" min="5000" step="1000" placeholder="Minimal Rp5.000">
+            </div>
+          </div>
+
+          <div id="paketDataWrap" class="form-group hidden">
+            <label>Pilih Paket Data</label>
+            <div id="paketGrid" class="paket-grid"></div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="pulsaSubmitBtn" disabled>
+            <span class="btn-label"><i class="fa-solid fa-bolt"></i> Beli Sekarang</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ============ RIWAYAT TRANSAKSI ============ -->
+      <section id="view-riwayat" class="view" aria-labelledby="viewTitle">
+        <div class="riwayat-toolbar">
+          <div class="filter-chips" id="filterChips">
+            <button class="chip active" data-filter="all">Semua</button>
+            <button class="chip" data-filter="pln">Listrik</button>
+            <button class="chip" data-filter="pdam">PDAM</button>
+            <button class="chip" data-filter="internet">Internet</button>
+            <button class="chip" data-filter="seminar">Seminar</button>
+            <button class="chip" data-filter="spp">SPP</button>
+            <button class="chip" data-filter="pulsa">Pulsa/Paket</button>
+          </div>
+          <button id="clearHistoryBtn" class="btn-danger-outline">
+            <i class="fa-solid fa-trash"></i> Hapus Riwayat
+          </button>
+        </div>
+
+        <div class="card table-card">
+          <table class="tx-table" id="txTable">
+            <thead>
+              <tr><th>Tanggal</th><th>Layanan</th><th>Deskripsi</th><th>Metode</th><th>Jumlah</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+          <div id="emptyHistory" class="empty-state hidden">
+            <i class="fa-solid fa-inbox"></i>
+            <p>Belum ada transaksi.</p>
+            <span>Transaksi yang berhasil dibayar akan muncul di sini.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROFIL ============ -->
+      <section id="view-profil" class="view" aria-labelledby="viewTitle">
+        <div class="card profile-card">
+          <div class="avatar-lg" aria-hidden="true">RW</div>
+          <h2 class="font-display" id="profileName">Ratna Wijayanti</h2>
+          <p class="profile-email">ratna.wijayanti@email.com</p>
+          <div class="profile-stats">
+            <div><span id="profileTxCount">0</span><label>Transaksi</label></div>
+            <div><span id="profileTxTotal">Rp0</span><label>Total Dibayar</label></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="font-display section-title-sm">Preferensi</h3>
+          <div class="pref-row">
+            <span>Mode Gelap</span>
+            <label class="switch"><input type="checkbox" id="darkModeSwitch"><span class="slider"></span></label>
+          </div>
+          <div class="pref-row">
+            <span>Notifikasi Promo</span>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section id="view-faq" class="view" aria-labelledby="viewTitle">
+        <div class="card">
+          <h2 class="font-display section-title-sm">Pertanyaan Umum</h2>
+          <div class="accordion" id="faqAccordion"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ BOTTOM NAV (mobile) ============ -->
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+  <button class="bnav-item active" data-view="dashboard"><i class="fa-solid fa-house"></i><span>Beranda</span></button>
+  <button class="bnav-item" data-view="bayar"><i class="fa-solid fa-file-invoice-dollar"></i><span>Tagihan</span></button>
+  <button class="bnav-item" data-view="pulsa"><i class="fa-solid fa-mobile-screen"></i><span>Pulsa</span></button>
+  <button class="bnav-item" data-view="riwayat"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span></button>
+  <button class="bnav-item" data-view="profil"><i class="fa-solid fa-user"></i><span>Profil</span></button>
+</nav>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div id="mobileDrawerOverlay" class="drawer-overlay hidden"></div>
+<div id="mobileDrawer" class="drawer hidden">
+  <button class="nav-item" data-view="spp"><i class="fa-solid fa-graduation-cap"></i><span>Biaya Kuliah</span></button>
+  <button class="nav-item" data-view="faq"><i class="fa-solid fa-circle-question"></i><span>Bantuan</span></button>
+  <button class="nav-item" id="drawerCloseBtn"><i class="fa-solid fa-xmark"></i><span>Tutup</span></button>
+</div>
+
+<!-- ============ TOAST CONTAINER ============ -->
+<div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============ MODAL: PAYMENT METHOD ============ -->
+<div id="paymentModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="paymentModalTitle" class="font-display">Pilih Metode Pembayaran</h2>
+      <button class="modal-close" data-close-modal="paymentModal" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="paymentModalBody"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL: PROCESSING ============ -->
+<div id="processingModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="processingTitle">
+  <div class="modal-panel modal-panel-sm processing-panel">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="processingTitle" class="font-display">Memproses pembayaran...</p>
+    <p class="processing-sub">Mohon tunggu sebentar</p>
+  </div>
+</div>
+
+<!-- ============ MODAL: RECEIPT ============ -->
+<div id="receiptModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+  <div class="modal-panel">
+    <div class="modal-head no-print">
+      <h2 id="receiptModalTitle" class="font-display">Pembayaran Berhasil</h2>
+      <button class="modal-close" data-close-modal="receiptModal" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="receiptModalBody"></div>
+    <div class="modal-foot no-print">
+      <button class="btn-secondary" id="printReceiptBtn"><i class="fa-solid fa-print"></i> Cetak</button>
+      <button class="btn-secondary" id="pdfReceiptBtn"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</button>
+      <button class="btn-primary" data-close-modal="receiptModal">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: CONFIRM (generic) ============ -->
+<div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+  <div class="modal-panel modal-panel-sm">
+    <div class="modal-head">
+      <h2 id="confirmModalTitle" class="font-display">Konfirmasi</h2>
+      <button class="modal-close" data-close-modal="confirmModal" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="confirmModalBody"></div>
+    <div class="modal-foot">
+      <button class="btn-secondary" data-close-modal="confirmModal">Batal</button>
+      <button class="btn-danger" id="confirmActionBtn">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: TOP UP ============ -->
+<div id="topupModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="topupModalTitle">
+  <div class="modal-panel modal-panel-sm">
+    <div class="modal-head">
+      <h2 id="topupModalTitle" class="font-display">Top Up Saldo Simulasi</h2>
+      <button class="modal-close" data-close-modal="topupModal" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="topupInput">Jumlah Top Up (Rp)</label>
+        <input type="number" id="topupInput" min="10000" step="10000" placeholder="Contoh: 500000">
+      </div>
+      <p class="form-hint">Ini hanya simulasi — tidak ada transaksi uang sungguhan.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" data-close-modal="topupModal">Batal</button>
+      <button class="btn-primary" id="confirmTopupBtn">Top Up</button>
+    </div>
+  </div>
+</div>
+
+<!-- CDN Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
